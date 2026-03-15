@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #00158A;
+  --color-brand-orange: #F97316;
+  --color-brand-gray: #64748B;
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .fixed-nav-active {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background-color: white;
+    border: none;
+    outline: none;
+  }
+}
+
+/* Base resets to prevent Bootstrap/Tailwind conflicts */
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+button:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
