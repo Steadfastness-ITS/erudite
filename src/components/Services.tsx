@@ -19,7 +19,7 @@ const Services: React.FC = () => {
       color: "border-orange-200",
       iconBg: "bg-orange-500",
       textColor: "text-orange-500",
-      isOffset: true // This creates the staggered look from the UI
+      isOffset: true // Staggered look for desktop only
     },
     {
       title: "User Research",
@@ -32,29 +32,34 @@ const Services: React.FC = () => {
 
   return (
     <section id="services" className="py-24 px-6 bg-white">
-      <div className="container max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         {/* Header Section */}
-        <div className="text-center mb-20 animate__animated animate__fadeInUp">
+        <div className="text-center mb-20">
           <h4 className="text-xs font-bold tracking-[0.4em] uppercase text-gray-900 mb-4">Our Services</h4>
           <p className="text-gray-500 max-w-2xl mx-auto text-xl leading-relaxed">
             Helping beginners and businesses build strong foundations in UI/UX design by combining practical skills, user centered thinking, and real world design principles.
           </p>
         </div>
 
-        {/* Services Grid */}
-        <div className="row g-4 justify-content-center align-items-start">
+        {/* Services Grid - Fixed for Mobile Scroll, Kept 3-columns for Desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
           {services.map((service, index) => (
-            <div key={index} className={`col-12 col-md-6 col-lg-4 ${service.isOffset ? 'lg:mt-12' : ''}`}>
+            <div key={index} className={`${service.isOffset ? 'lg:mt-12' : 'mt-0'}`}>
               <motion.div 
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
                 transition={{ delay: index * 0.2 }}
                 className={`p-8 border-2 ${service.color} rounded-2xl bg-white hover:shadow-xl transition-all duration-500 min-h-[300px] flex flex-col`}
               >
                 <div className={`w-12 h-12 ${service.iconBg} rounded-full flex items-center justify-center mb-8 shadow-lg`}>
                    <div className="w-5 h-5 border-2 border-white rounded-sm" />
                 </div>
-                <p className="text-gray-500 text-xl leading-relaxed mb-10">
+                
+                {/* Added Title for clarity, can be removed if you only want desc */}
+                <h5 className={`font-bold mb-2 ${service.textColor}`}>{service.title}</h5>
+                
+                <p className="text-gray-500 text-lg lg:text-xl leading-relaxed mb-10">
                   {service.desc}
                 </p>
                 <button className={`mt-auto flex items-center gap-2 text-xs font-bold uppercase tracking-widest ${service.textColor} hover:gap-4 transition-all`}>

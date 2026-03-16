@@ -91,7 +91,7 @@ const HeroSection: React.FC = () => {
       </AnimatePresence>
 
       {/* --- HERO SECTION --- */}
-      <div className="pt-24 lg:pt-20 pb-16 px-6 lg:px-12 max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
+      <div className="pt-32 lg:pt-16 pb-16 px-6 lg:px-12 max-w-8xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-24">
         {/* Text Content */}
         <motion.div 
           initial={{ x: -50, opacity: 0 }}
@@ -99,15 +99,21 @@ const HeroSection: React.FC = () => {
           transition={{ duration: 0.8 }}
           className="lg:w-[65%]"
         >
-          <h1 className="text-7xl lg:text-[12rem] font-bold leading-[0.85] text-gray-900">
-            Learning <br /> UI/UX Designs<br />the <span className="text-brand-orange"> easy</span> way
-          </h1>
-          <p className="mt-[10rem] text-brand-gray text-lg max-w-md leading-relaxed">
-            Helping beginners and businesses build strong foundations in UI/UX design by combining practical skills and real-world principles.
-          </p>
-          <button className="mt-[4rem] bg-brand-blue text-white px-8 py-2 !rounded-[16px] flex items-center gap-3 font-semibold hover:shadow-xl transition-all group">
-            Get Started <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-          </button>
+          <div className="flex flex-col gap-4 lg:gap-5"> {/* This controls the overall spacing */}
+  
+            <h1 className="text-5xl md:text-6xl lg:!text-[4rem] font-black leading-[1.1] text-gray-900">
+              Learning UI/UX Designs the <span className="text-brand-orange"> easy</span> way
+            </h1>
+
+            <p className="text-brand-gray text- lg:text-xl max-w-3xl leading-relaxed">
+              Helping beginners and businesses build strong foundations in UI/UX design by combining practical skills and real-world principles.
+            </p>
+
+            <button className="w-fit bg-brand-blue text-white px-8 py-3 !rounded-[16px] flex items-center gap-3 font-semibold hover:shadow-xl transition-all group">
+              Get Started <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+            </button>
+            
+          </div>
         </motion.div>
 
         {/* Image Content */}
@@ -117,7 +123,7 @@ const HeroSection: React.FC = () => {
           transition={{ duration: 0.8 }}
           className="lg:w-1/2 flex justify-center"
         >
-          <img src="IMG_4399.PNG" alt="Hero" className="w-full max-w-lg object-contain" />
+          <img src="IMG_4399.PNG" alt="Hero" className="w-full max-w-lg object-contain lg:scale-100 transition-transform" />
         </motion.div>
       </div>
     </header>
